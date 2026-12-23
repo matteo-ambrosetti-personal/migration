@@ -1,0 +1,26 @@
+import * as THREE from 'three';
+import { BirdModel } from '../src/gfx/birdmodel.js';
+import { Terrain, Sky, makeWater } from '../src/gfx/terrain.js';
+import { LOOKS } from '../src/data/looks.js';
+import { lin } from '../src/gfx/flora.js';
+const q = new URLSearchParams(location.search), W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); document.body.append(r.domElement); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.92; r.shadowMap.enabled = true; r.autoClear = false;
+const ids = q.get('b').split(','), cols = +(q.get('c') || 2), rows = Math.ceil(ids.length / cols), w = W / cols, h = H / rows;
+r.setScissorTest(true);
+ids.forEach((id, i) => {
+  const t0 = performance.now();
+  const s = new THREE.Scene(), sky = new Sky(s), T = new Terrain(s, id, 4 + i);
+  T.plant(+(q.get('s') || 1));
+  sky.set(id, +(q.get('t') || 0.4), { cloud: +(q.get('cl') || 0) });
+  const water = makeWater(T.tex, sky.u); water.material.uniforms.col.value.copy(lin(T.B.water)); water.material.uniforms.fogC.value.copy(s.fog.color); water.material.uniforms.fogR.value.set(s.fog.near, s.fog.far); water.material.uniforms.sea.value = T.B.shape === 'sea' ? 1 : 0; water.material.uniforms.swell.value = T.B.swell ?? (T.B.shape === 'sea' ? 1 : .25);
+  s.add(water);
+  const x = +(q.get('x') || 0), z = +(q.get('z') || 20), y = Math.max(0, T.ground(x, z)) + +(q.get('y') || 6);
+  const b = new BirdModel(LOOKS[q.get('bird') || 'osprey'].juv, { shadow: true }); b.pose({ beat: .15, lag: .1 }); b.group.position.set(x, y, z); b.group.rotation.y = Math.PI * +(q.get('a') || .5); s.add(b.group);
+  const cam = new THREE.PerspectiveCamera(55, w / h, 0.1, 9000);
+  const a = Math.PI * +(q.get('a') || .5), d = new THREE.Vector3(Math.cos(a), 0, -Math.sin(a));
+  cam.position.set(x, y + 1.3, z).addScaledVector(d, -4.4); cam.lookAt(x + d.x * 3, y + .4, z + d.z * 3);
+  sky.update(3, b.group.position); T.update(3, b.group.position);
+  const Y = H - (Math.floor(i / cols) + 1) * h; r.setViewport((i % cols) * w, Y, w, h); r.setScissor((i % cols) * w, Y, w, h); r.clear(); r.render(s, cam);
+  console.log(id, Math.round(performance.now() - t0), r.info.render.triangles);
+});

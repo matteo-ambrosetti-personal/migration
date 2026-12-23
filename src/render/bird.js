@@ -570,13 +570,18 @@ function eye(g, S, L, pose) {
   g.fill();
 }
 
-function plumage(g, S, L, seed) {
+function plumage(g, S, L, seed, flat = false) {
   const C = L.colors;
   g.save();
-  outline(g, S);
-  g.fillStyle = css(C.belly);
-  g.fill();
-  g.clip();
+  if (flat) { // painting the texture of the 3D model
+    g.fillStyle = css(C.belly);
+    g.fillRect(0, 0, flat.w, flat.h);
+  } else {
+    outline(g, S);
+    g.fillStyle = css(C.belly);
+    g.fill();
+    g.clip();
+  }
   // Back colour, with the line where it meets the belly
   const d = L.divide ?? [[0, 0.05], [0.4, 0.0], [0.6, 0.1], [0.75, 0.2], [1, 0.1]];
   patch(g, S, [...d, [1, 1.3], [0, 1.3]], C.back);
@@ -617,6 +622,7 @@ function plumage(g, S, L, seed) {
     }
     g.stroke();
   }
+  if (flat) return g.restore();
   patch(g, S, [[0, -0.35], [0.5, -0.45], [0.8, -0.5], [1, -0.5], [1, -1.3], [0, -1.3]], '#16203a', 0.13);
   patch(g, S, [[0, -0.68], [0.5, -0.74], [0.85, -0.76], [0.85, -1.3], [0, -1.3]], '#16203a', 0.14);
   patch(g, S, [[0.05, 0.62], [0.5, 0.6], [0.9, 0.62], [0.97, 1.3], [0.05, 1.3]], '#fff6dc', 0.13);
@@ -722,4 +728,4 @@ export function drawFar(g, x, y, s, beat, color, dir = 1, neck = 0) {
   g.fill();
   g.restore();
 }
-export { uv };
+export { uv, spine, plumage, N as RINGS };

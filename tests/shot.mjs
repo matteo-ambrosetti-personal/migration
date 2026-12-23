@@ -16,8 +16,8 @@ const srv = createServer(async (q, r) => {
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: +w, height: +h } });
 p.on('pageerror', (e) => console.log('ERR', e.message, e.stack?.split('\n')[1]));
-p.on('console', (m) => m.type() === 'error' && console.log('CON', m.text()));
+p.on('console', (m) => (m.type() === 'error' || process.env.V) && console.log('CON', m.text().slice(0, 900)));
 await p.goto(`http://localhost:${srv.address().port}${path}`);
-await p.waitForTimeout(600);
+await p.waitForTimeout(+(process.env.W || 600));
 await p.screenshot({ path: out });
 await b.close(); srv.close();

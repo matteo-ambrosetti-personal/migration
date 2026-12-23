@@ -1,5 +1,5 @@
-// Landscapes. Far layers go back to front; p is parallax (0 = horizon, 1 = play layer).
-// shape decides where land and water lie: see terrain() in render/land.js.
+// Places. The layer list describes what surrounds the area: mountains, hills, sea, forest.
+// shape decides where land and water lie: see makeHeight() in gfx/terrain.js.
 const sea = (c, p = 0.12) => ({ kind: 'sea', p, y: 0, c });
 export const BIOMES = {
   tundra: {
