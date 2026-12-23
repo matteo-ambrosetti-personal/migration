@@ -1,0 +1,20 @@
+<body style="margin:0"><canvas id=c></canvas></body>
+<script type=module>
+import {LOOKS} from '/src/data/looks.js';import {drawBird,standHeight,flapPose} from '/src/render/bird.js';
+const names={arcticTern:'Arctic tern',rubyThroat:'Ruby-throated hummingbird',barHeaded:'Bar-headed goose',osprey:'Osprey',whiteStork:'White stork',godwit:'Bar-tailed godwit',cuckoo:'Common cuckoo',peregrine:'Tundra peregrine',scops:'Eurasian scops owl',shearwater:'Sooty shearwater'};
+// beats per second as shown, share of time gliding, amplitude
+const F={arcticTern:[2.4,0,1],rubyThroat:[9,0,1],barHeaded:[2.4,0,1],osprey:[1.8,.45,.9],whiteStork:[1.2,.55,1],godwit:[4,0,.9],cuckoo:[4,0,.8],peregrine:[3.6,.35,.8],scops:[3.6,.3,1],shearwater:[2.6,.65,.9]};
+const g=c.getContext('2d');
+window.sheet=()=>{c.width=2000;c.height=1900;g.fillStyle='#a9c8d3';g.fillRect(0,0,2000,1900);
+ Object.entries(LOOKS).forEach(([k,L],i)=>{const X=(i%2)*1000,Y=Math.floor(i/2)*375+20,gy=Y+300;
+  g.fillStyle='#8aa873';g.fillRect(X+20,gy,960,5);g.fillStyle='#14283a';g.font='600 26px sans-serif';g.fillText(names[k],X+30,Y+26);
+  const s=1.45;g.font='16px sans-serif';g.fillStyle='#33505f';
+  [['chick',90],['juv',275],['adult',500]].forEach(([a,x])=>{const l=L[a];drawBird(g,l,{stand:1,open:0,ring:a=='juv'?'#e2462f':null},X+x,gy-standHeight(l)*s,s);g.fillText({chick:'chick',juv:'first year',adult:'adult'}[a],X+x-25,gy+28)});
+  drawBird(g,L.adult,flapPose(.16),X+800,Y+165,s);g.fillText('in flight',X+780,gy+28);});};
+window.frame=(t)=>{c.width=1200;c.height=620;g.fillStyle='#a9c8d3';g.fillRect(0,0,1200,620);
+ Object.entries(LOOKS).forEach(([k,L],i)=>{const x=125+(i%5)*240,y=150+Math.floor(i/5)*300,[hz,gl,am]=F[k];
+  const cyc=(t/3+i*.13)%1,on=cyc<1-gl?1:0;const p=on?flapPose(t*hz+i*.2,am):{beat:.1+.04*Math.sin(t*6),lag:.1};
+  drawBird(g,L.adult,{...p,pitch:k=='rubyThroat'?.6:0},x,y+Math.sin(t*2.1+i)*5-(on?p.beat*3:0),.95);
+  g.fillStyle='#14283a';g.font='600 16px sans-serif';g.textAlign='center';g.fillText(names[k],x,y+125);g.textAlign='left';});};
+sheet();
+</script>

@@ -1,0 +1,9 @@
+<body style="margin:0;background:#a9c7c2"><canvas id=c width=1400 height=800></canvas></body><script type=module>
+import * as K from '/src/render/critters.js';const g=c.getContext('2d');
+['redFox','arcticFox','jackal','wolf','dog','cat','genet','marten','lion'].forEach((k,i)=>K.beast(g,80+i*145,150,1,1,i,k,i%2?'creep':'walk'));
+['frog','hopper','vole','caterpillar','beetle','crab','lizard','snail','spider'].forEach((k,i)=>K.ground(g,80+i*145,230,2,1,1,k));
+['gnat','moth','fly','butterfly','dragonfly','bee','locust'].forEach((k,i)=>K.insect(g,80+i*145,290,2,1,i*.02+.03,k));
+K.fish(g,80,350,2,1,0);K.fish(g,200,350,2,1,0,'#c9a86a','deep');K.squid(g,320,350,2,1,0);K.krill(g,440,350,2,1,0);
+['seal','shark','caiman'].forEach((k,i)=>K.lurker(g,750+i*200,380,1,1,0,k,.6));
+['jewelweed','cardinal','trumpet','turkscap','tropical'].forEach((k,i)=>K.flower(g,100+i*150,680,k,1,0,i));
+</script>

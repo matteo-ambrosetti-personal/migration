@@ -289,7 +289,7 @@ const juv = {
       { bars: [0.2, 0.95, 0.1, 1.2, 16], c: '#8f5f3d', a: 0.4 },
       { p: [[0.76, 0.6], [0.8, 0.5], [0.81, 1.3], [0.76, 1.3]], c: '#f6f4ee' },
     ],
-    eye: { iris: '#5c4334' },
+    eye: { iris: '#5c4334', ring: '#c9a95a' },
     wing: { colors: { up: { cov: '#61574f', sec: '#574e47', pri: '#463f3a', scallop: '#efe6d8' } } },
   }),
   peregrine: merge(falcon, {
