@@ -1,0 +1,16 @@
+<body style="margin:0;background:#9fc0cf"><canvas id=c width=1900 height=2000></canvas></body>
+<script type=module>
+import {LOOKS} from '/src/data/looks.js';import {drawBird,standHeight,flapPose} from '/src/render/bird.js';
+const g=c.getContext('2d');let i=0;const part=+(new URLSearchParams(location.search).get('p')||0);
+for(const [k,L] of Object.entries(LOOKS).slice(part*5,part*5+5)){const y=200+i*400;i++;
+ g.fillStyle='#8fae7a';g.fillRect(0,y+130,1900,8);g.fillStyle='#123';g.font='20px sans-serif';g.fillText(k,10,y-150);
+ const s=1.9;
+ drawBird(g,L.chick,{stand:1,open:0,gape:.0},110,y+130-standHeight(L.chick)*s,s);
+ drawBird(g,L.juv,{stand:1,open:0,ring:'#e33'},340,y+130-standHeight(L.juv)*s,s);
+ drawBird(g,L.adult,{stand:1,open:0},640,y+130-standHeight(L.adult)*s,s);
+ drawBird(g,L.adult,{...flapPose(.2)},950,y,s*.9);
+ drawBird(g,L.adult,{...flapPose(.62)},1300,y,s*.9);
+ drawBird(g,L.juv,{beat:.1,lag:.1},1650,y-60,s*.9);
+ drawBird(g,L.adult,{beat:.2,lag:.2,fold:.95,pitch:-.9},1800,y+70,s*.7);
+}
+document.title='done'</script>

@@ -1,0 +1,9 @@
+<body style="margin:0;background:#9fc0cf"><canvas id=c width=2000 height=2000></canvas></body>
+<script type=module>
+import {NPCS} from '/src/data/npcs.js';import {drawBird,standHeight,flapPose} from '/src/render/bird.js';
+const g=c.getContext('2d');let i=0;
+for(const [k,n] of Object.entries(NPCS)){const x=100+(i%10)*200,y=120+Math.floor(i/10)*250;i++;
+ g.fillStyle='#123';g.font='14px sans-serif';g.fillText(k,x-60,y+90);
+ const s=.8*Math.min(1.1,n.k);drawBird(g,n.look,{stand:1,open:0},x-50,y+70-standHeight(n.look)*s,s);
+ drawBird(g,n.look,{...flapPose(.12)},x+20,y-50,s*.8);}
+</script>
