@@ -609,11 +609,11 @@ export class Life {
     h.b.update(h.ph, clamp(h.v / 7), h.crouch, h.state === 'rush' ? 1 : 0);
   }
   hunt_water(h, dt) {
-    const G = this.G, P = G.P, W = G.W, low = (P.mode === 'float' || (P.mode === 'air' && P.y - W.wave(P.x, P.z) < 1.5) || P.mode === 'under') && W.ground(P.x, P.z) < -1.4;
+    const G = this.G, P = G.P, W = G.W, low = (P.mode === 'float' || (P.mode === 'air' && P.y - W.wave(P.x, P.z) < 2.6) || P.mode === 'under') && W.ground(P.x, P.z) < -1.4;
     if (h.state === 'far') {
       h.m.visible = false;
-      h.low = low ? (h.low || 0) + dt : 0;
-      if (h.low > 2.2 && h.cool < 0 && !G.calm && !P.safeMode) { h.state = 'rise'; h.t = 0; h.x = P.x + Math.cos(P.yaw) * P.speed * 0.8; h.z = P.z - Math.sin(P.yaw) * P.speed * 0.8; h.yaw = this.r() * TAU; G.emit('spotted', h); G.snd.hit('warn', 0.6); }
+      h.low = Math.max(0, (h.low || 0) + (low ? dt : -dt));
+      if (h.low > 1.8 && h.cool < 0 && !G.calm && !P.safeMode) { h.state = 'rise'; h.t = 0; h.x = P.x + Math.cos(P.yaw) * P.speed * 0.8; h.z = P.z - Math.sin(P.yaw) * P.speed * 0.8; h.yaw = this.r() * TAU; G.emit('spotted', h); G.snd.hit('warn', 0.6); }
     } else if (h.state === 'rise') {
       h.m.visible = true;
       h.x = damp(h.x, P.x, 0.9, dt); h.z = damp(h.z, P.z, 0.9, dt);

@@ -185,8 +185,9 @@ export class Player {
     if (brake) want = lerp(want, F.hover ? (F.back ? -3.2 : 0.4) : F.cruise * 0.52, brake);
     if (F.soar && !push && !i.up) want *= 0.92;
     const fall = -this.vy;
-    if (dive) want = Math.max(want, lerp(F.fast, F.dive, clamp(fall / (F.dive * 0.55))));
-    this.speed = damp(this.speed, want * (1 + (W.tail || 0)), want > this.speed ? 1.5 : dive ? 0.5 : brake ? 2.6 : 0.75, dt);
+    if (dive && F.plunge) want = brake || this.hovering > 0.2 ? 0.6 : F.cruise * 0.45; // plunge-divers fall almost straight down
+    else if (dive) want = Math.max(want, lerp(F.fast, F.dive, clamp(fall / (F.dive * 0.55))));
+    this.speed = damp(this.speed, want * (1 + (W.tail || 0)), want > this.speed ? 1.5 : dive ? (F.plunge ? 3.2 : 0.5) : brake ? 2.6 : 0.75, dt);
     // Height
     const power = tired ? 0.45 : 1;
     let vy = -F.sink * M.sink * 0.25;

@@ -144,7 +144,7 @@ export class Sky {
     scene.fog = new THREE.Fog('#ffffff', 60, 1500);
   }
   set(biome, tod, o = {}) {
-    const B = BIOMES[biome], L = light(tod, B.sky, o.cloud || 0);
+    const B = typeof biome === 'string' ? BIOMES[biome] : biome, L = light(tod, B.sky, o.cloud || 0);
     this.L = L;
     this.u.top.value.copy(lin(L.top));
     this.u.mid.value.copy(lin(L.mid));
@@ -225,7 +225,7 @@ export function makeWater(heightTex, u) {
 export const waveAt = (x, z, t, swell = 1) => (Math.sin(x * 0.11 + t * 0.9) * 0.35 + Math.sin(z * 0.09 - t * 0.7 + x * 0.05) * 0.4 + Math.sin((x + z) * 0.23 + t * 1.5) * 0.12) * swell;
 
 // ---------------------------------------------------------------- ground
-const groundMat = () => {
+export const groundMat = () => {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96 });
   m.onBeforeCompile = (s) => {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 wP;').replace('#include <fog_vertex>', '#include <fog_vertex>\nwP = (modelMatrix * vec4(transformed, 1.)).xyz;');
