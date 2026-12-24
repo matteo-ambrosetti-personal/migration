@@ -52,7 +52,7 @@ export function buildNest(W, scene, kind) {
     G.push(blades(r, 170, 1.7, 1.5, 0.035, ['#9a9a52', '#b8ac66', '#7f8644'], 0.7, 3).translate(-1.7, 0.9, 0)); ring(46, 0.7, 0.05, 0.018, ['#a49a62', '#8a7f4e'], 0.5); bowl(0.7, 0.08, '#6a5840', '#7c6a4c');
   } else {
     // A scrape on the ground: pebbles, moss and dry stems
-    for (let i = 0; i < 44; i++) { const a = r() * TAU, d = 0.62 + r() * 0.75, s = 0.04 + r() * 0.08, q = new THREE.IcosahedronGeometry(s, 0); q.scale(1, 0.6, 1); q.translate(Math.cos(a) * d, 0.02, Math.sin(a) * d); G.push(tint(q.toNonIndexed(), '#8f8a7e', '#b9b3a4')); }
+    for (let i = 0; i < 44; i++) { const a = r() * TAU, d = 0.62 + r() * 0.75, s = 0.04 + r() * 0.08, q = new THREE.IcosahedronGeometry(s, 0); q.scale(1, 0.6, 1); q.translate(Math.cos(a) * d, 0.02, Math.sin(a) * d); G.push(tint(q, '#8f8a7e', '#b9b3a4')); }
     ring(kind === 'ground' ? 130 : 36, 0.62, kind === 'ground' ? 0.16 : 0.04, 0.014, kind === 'cliff' ? ['#c4ab7c', '#a88f64'] : ['#b7ad74', '#98944f', '#e9e2cf'], 0.45);
     bowl(0.7, 0.09, high ? '#b79c6c' : '#8c7c52', high ? '#c9b084' : '#a59a66');
     if (!high) G.push(...[0, 1, 2, 3].map((i) => blades(r, 26, 0.35, 0.5, 0.02, ['#8f9a4a', '#a9a85a'], 0.4, 2).translate(Math.cos(2 + i * 0.8) * 1.15, 0, Math.sin(2 + i * 0.8) * 1.15)));
@@ -146,7 +146,7 @@ class NestBase {
     const n = this.site, y = n.y + up;
     const c = V(n.x + Math.cos(this.yaw) * dist, y + h + this.up * dist, n.z - Math.sin(this.yaw) * dist);
     c.y = Math.max(c.y, this.W.ground(c.x, c.z) + 0.3);
-    this.rig.hold(dt, c, V(n.x, y, n.z), 3.5, fov);
+    this.rig.hold(dt, c, V(n.x, y - (this.strip ? dist * 0.2 : 0), n.z), 3.5, fov);
   }
   base(dt) {
     this.t += dt;
@@ -264,7 +264,7 @@ export class EggStage extends NestBase {
       const k = smooth(0, 1, this.open);
       this.capG.position.set(-0.36 * k * 1.2, 0.05 + Math.sin(k * Math.PI) * 0.25 - 0.2 * k, 0);
       this.capG.rotation.z = 0.24 + k * 2.4;
-      this.chick.s.y = this.site.y + this.chick.a.foot * 0.62 + (1 - k) * 0.12;
+      this.chick.s.y = this.site.y + this.chick.a.foot * 0.62 + 0.02 + k * 0.2;
       this.chick.o = { gape: this.t % 1.4 < 0.4 ? 0.7 : 0, stretch: 0.4 * k };
       if (this.t % 1.4 < dt) this.snd.call(this.S.chickCall, 0.25);
       if ((this.wait -= dt) < 0) this.finish();
@@ -278,7 +278,7 @@ export class EggStage extends NestBase {
     this.dark.visible = false;
     this.ui.task(null);
     this.snd.hit('crack', 0.9);
-    this.chick = this.bird(LOOKS[this.S.look].chick, 0.55, 0, 0, this.yaw - 0.5);
+    this.chick = this.bird(LOOKS[this.S.look].chick, 0.6, 0, 0, this.yaw - 0.5);
     const p = this.egg.position;
     this.fx.burst(p.x, p.y + 0.2, p.z, 24, { color: this.S.nest.egg[0], v: 1, up: 1.4, g: 4, size: 0.04 });
     this.ui.say('Light, wind, and a face looking down at you.', 4);

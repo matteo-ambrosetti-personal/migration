@@ -29,6 +29,7 @@ export class Play {
     this.look = o.model;
     const P = (this.P = new Player(this.F, this.A.foot));
     Object.assign(P.mods, T.mods, { climb: undefined });
+    if (T.flags.dive) P.mods.under = 2;
     P.fat = 100 + (T.mods.fat || 0) + (o.fat || 0);
     P.energy = Math.min(P.fat, o.energy ?? 70);
     P.canFly = o.canFly ?? true;
@@ -286,6 +287,8 @@ export class Play {
       if (Math.random() < dt * 34) { const a = Math.random() * 6.283, r = h.r * (0.3 + Math.random() * 0.6); this.fx.add(h.x + Math.cos(a) * r, Math.max(0, W.ground(h.x, h.z)) + Math.random() * (h.top * 0.8), h.z + Math.sin(a) * r, { vx: -Math.sin(a) * 4, vz: Math.cos(a) * 4, vy: 5, life: 3.6, size: 0.36, c: DUST, a: 0.55 }); }
     }
     if (P.mode === 'under' && Math.random() < dt * 9) this.fx.add(P.x, P.y, P.z, { vy: 1.6, life: 1.6, size: 0.07, a: 0.7 });
+    // Sharp senses: a glint rises over every feeding place around
+    if (this.flags.sight) for (const f of this.life.food) if (f.on && f.left !== 0 && Math.random() < dt * 2.2) { const d = Math.hypot(f.x - P.x, f.z - P.z); if (d > 12 && d < 320) this.fx.add(f.x, Math.max(f.y, W.ground(f.x, f.z), 0) + 2, f.z, { vy: 3.5, life: 2.4, size: 0.25 + d * 0.004, c: DUST, a: 0.8 }); }
     if (this.flags.mudsee && P.mode === 'ground') for (const f of this.life.food) if (f.D.mode === 'mud' && f.on && Math.hypot(f.x - P.x, f.z - P.z) < 11 && Math.random() < dt * 2.4) this.fx.add(f.x, f.y + 0.05, f.z, { vy: 0.3, life: 0.9, size: 0.16, c: DUST, a: 0.8 });
   }
   sound(dt) {

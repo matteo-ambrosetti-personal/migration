@@ -110,7 +110,7 @@ export class Player {
     this.solids(W);
     // Breath is the short-term strength of the wing muscles; energy is food in the body
     const rest = this.mode === 'perch' ? 0.34 : this.mode === 'ground' || this.mode === 'float' ? 0.24 : 0;
-    const use = this.mode === 'under' ? 0.075 : this.mode === 'air' ? (this.effort - 0.42) * 0.17 * (W.thin ? 1.35 : 1) : 0;
+    const use = this.mode === 'under' ? 0.075 / (M.under || 1) : this.mode === 'air' ? (this.effort - 0.42) * 0.17 * (W.thin ? 1.35 : 1) : 0;
     this.breath = clamp(this.breath + (rest - use / M.breath + (this.draft || 0) * 0.12) * dt);
     if (this.breath <= 0.02) this.spent = true;
     if (this.breath > 0.22) this.spent = false;

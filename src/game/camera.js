@@ -25,6 +25,8 @@ export class Rig {
     this.at.y += (P.y - this.at.y) * k;
     let x = this.at.x - Math.cos(a) * this.d * c, z = this.at.z + Math.sin(a) * this.d * c, y = this.at.y + lift + this.d * s;
     const under = P.mode === 'under';
+    // Never look out from inside a house or a rock
+    for (const q of W.solids) { if (q.r < 1.5 || y > q.top) continue; const dx = x - q.x, dz = z - q.z, d = Math.hypot(dx, dz), r = q.r + 0.7; if (d < r && d > 0.01) { x = q.x + (dx / d) * r; z = q.z + (dz / d) * r; } }
     if (!under) y = Math.max(y, W.ground(x, z) + 0.45, W.noWater ? -99 : W.wave(x, z) + 0.4);
     else y = Math.min(y, -0.35);
     this.cam.position.set(x, y, z);

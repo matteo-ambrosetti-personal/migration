@@ -163,7 +163,7 @@ export const LURKERS = {
 export const lurkerMesh = (k) => { const m = new THREE.Mesh(LURKERS[k].geo(), skin); m.frustumCulled = false; return m; };
 
 /** Friendly large animals that make a place feel lived in. */
-export const HERDS = { reindeer: ['#8a7460', '#e4dccc', 2.6, 1.7, 1], yak: ['#33291f', '#4a3c2e', 3, 1.6, 1, 1.7], wildebeest: ['#6b6258', '#8a8074', 2.8, 1.8, 1], kob: ['#a8703a', '#efe2cc', 2.2, 1.35, 1], elephant: ['#7f7a74', '#8c8680', 5.5, 3.6, 0, 1.7], muskox: ['#4a3826', '#6b543c', 2.8, 1.5, 1, 1.6], kiang: ['#a8703f', '#f1e6d2', 2.6, 1.65, 0], antelope: ['#b8976c', '#efe6d4', 2, 1.25, 1], cow: ['#8a5a3a', '#efe6da', 3, 1.7, 1, 1.3] };
+export const HERDS = { reindeer: ['#8a7460', '#e4dccc', 2.6, 1.7, 1], yak: ['#54422f', '#7a6650', 3, 1.6, 1, 1.7], wildebeest: ['#6b6258', '#8a8074', 2.8, 1.8, 1], kob: ['#a8703a', '#efe2cc', 2.2, 1.35, 1], elephant: ['#7f7a74', '#8c8680', 5.5, 3.6, 0, 1.7], muskox: ['#4a3826', '#6b543c', 2.8, 1.5, 1, 1.6], kiang: ['#a8703f', '#f1e6d2', 2.6, 1.65, 0], antelope: ['#b8976c', '#efe6d4', 2, 1.25, 1], cow: ['#8a5a3a', '#efe6da', 3, 1.7, 1, 1.3] };
 export function herdBeast(kind) {
   const [c, u, l, h, horns, fat] = HERDS[kind];
   BEASTS['_' + kind] ??= { c, u, l, h, leg: 0.05, ear: 0.7, tail: 0.35, snout: 0.45, fat, name: kind };

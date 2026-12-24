@@ -36,7 +36,7 @@ kbd { display: inline-block; min-width: 1.75em; padding: 1px 7px 2px; margin-rig
 #keys { position: absolute; right: 22px; bottom: 20px; text-align: right; font-size: 14.5px; line-height: 1.95; }
 #power { display: inline-block; margin-top: 4px; }
 #power.wait { opacity: .45; }
-#say { position: absolute; left: 50%; bottom: 128px; transform: translateX(-50%); width: min(620px, 88vw); text-align: center; font-size: 19px; line-height: 1.35; opacity: 0; transition: opacity .25s; }
+#say { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: min(620px, 46vw); text-align: center; font-size: 19px; line-height: 1.35; opacity: 0; transition: opacity .25s; }
 #say span { display: inline-block; background: rgba(12,28,35,.74); padding: 8px 17px; border-radius: 9px; }
 #say.on { opacity: 1; }
 #do { position: absolute; left: 50%; top: 59%; transform: translateX(-50%); font-size: 18px; white-space: nowrap; background: rgba(12,28,35,.74); padding: 7px 15px 8px 9px; border-radius: 9px; }
@@ -59,7 +59,7 @@ kbd { display: inline-block; min-width: 1.75em; padding: 1px 7px 2px; margin-rig
 #way { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); width: min(440px, 44vw); text-align: center; font-size: 14.5px; font-weight: 600; }
 #way .t { position: relative; height: 5px; margin-top: 9px; border-radius: 3px; background: rgba(255,255,255,.35); }
 #way .t b { position: absolute; top: -5px; width: 15px; height: 15px; margin-left: -7px; border-radius: 50%; background: var(--ring); box-shadow: 0 0 0 3px #fff; }
-#strip { position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%); border-radius: 12px; background: var(--card); box-shadow: 0 6px 26px rgba(5,16,22,.4); }
+#strip { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); border-radius: 12px; background: var(--card); box-shadow: 0 6px 26px rgba(5,16,22,.4); }
 #fade { position: fixed; inset: 0; background: #0b161c; opacity: 0; pointer-events: none; transition: opacity .55s; }
 #fade.on { opacity: 1; }
 
@@ -90,7 +90,7 @@ kbd { display: inline-block; min-width: 1.75em; padding: 1px 7px 2px; margin-rig
 #title .row { display: flex; gap: 12px; flex-wrap: wrap; }
 #title .btn.plain { color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.7); }
 #choose { position: fixed; inset: 0; background: #d9e2df; display: grid; grid-template-columns: 1fr minmax(320px, 430px); overflow: hidden; }
-#choose .grid { padding: 26px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; align-content: start; overflow: auto; touch-action: pan-y; }
+#choose .grid { padding: 26px; display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 12px; align-content: start; overflow: auto; touch-action: pan-y; }
 #choose .grid h1 { grid-column: 1 / -1; font: 600 34px/1.1 Slab, serif; margin-bottom: 4px; }
 #choose .b { position: relative; background: var(--card); border-radius: 6px; padding: 4px 12px 11px; text-align: left; line-height: 1.2; }
 #choose .b canvas { width: 100%; display: block; }
@@ -103,7 +103,7 @@ kbd { display: inline-block; min-width: 1.75em; padding: 1px 7px 2px; margin-rig
 #choose .info dl { margin: 15px 0 0; display: grid; grid-template-columns: 82px 1fr; gap: 7px 12px; font-size: 15.5px; line-height: 1.36; }
 #choose .info dt { color: var(--soft); }
 #choose .info .route { width: 100%; margin-top: 15px; border-radius: 4px; }
-#choose .go { margin-top: auto; padding-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+#choose .go { position: sticky; bottom: -26px; margin: auto -28px -26px; padding: 14px 28px 18px; background: var(--card); display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* ---- touch */
 #touch { position: fixed; inset: 0; pointer-events: none; }
@@ -124,6 +124,6 @@ body.touch #task { width: min(300px, 46vw); padding: 9px 13px; }
   .card h1 { font-size: 26px; }
   .pick { grid-template-columns: 1fr; }
   #task p { font-size: 14px; }
-  #say { font-size: 16px; }
+  #say { font-size: 16px; bottom: 170px; width: 88vw; }
 }
 @media (prefers-reduced-motion: reduce) { #alarm.now { animation: none; } }

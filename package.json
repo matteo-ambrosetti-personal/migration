@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "node scripts/build.mjs --serve",
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/unit.test.mjs",
+    "test": "node --test tests/data.test.mjs",
     "test:play": "node tests/play.mjs"
   },
   "devDependencies": {

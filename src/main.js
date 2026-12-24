@@ -39,13 +39,15 @@ class Game {
     this.snd = new Sound();
     this.input = new Input(this.view);
     this.input.onpause = () => this.pause();
+    // Esc frees the mouse first, so that counts as a pause too
+    document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && this.input.on && !this.ui.open) this.pause(); });
     $('#pause').onclick = () => this.pause();
     this.q = 1;
     this.scene = null;
     this.mode = null;
     addEventListener('resize', () => this.size());
     this.size();
-    try { this.save = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { this.save = {}; }
+    try { this.save = JSON.parse(localStorage.getItem(KEY)) || {}; if (!STORIES[this.save.bird]) this.save = { done: this.save.done, opt: this.save.opt }; } catch { this.save = {}; }
     this.save.done ??= [];
     this.save.opt ??= { sens: 1, mute: false };
     this.input.sens = this.save.opt.sens;
@@ -76,11 +78,19 @@ class Game {
   }
   /** Draws fewer pixels when the computer cannot keep up. */
   quality(raw) {
-    if (!this.mode || this.ui.open || raw > 0.5) return;
+    if (!this.mode || this.ui.open || document.hidden || raw > 0.5) return;
     this.slow = this.slow * 0.97 + raw * 0.03;
     this.qt = (this.qt || 0) + raw;
     if (this.qt < 3) return;
-    if (this.slow > 0.027 && this.q > 0.5) { this.q -= 0.15; this.qt = 0; this.size(); if (this.q < 0.72) this.r.shadowMap.autoUpdate = false, this.noShadow = true; } else if (this.slow < 0.0125 && this.q < 1 && !this.noShadow) { this.q = Math.min(1, this.q + 0.1); this.qt = -6; this.size(); }
+    if (this.slow > 0.027 && this.q > 0.45) { this.q -= 0.15; this.qt = 0; this.size(); } else if (this.slow < 0.0125 && this.q < 1 && !this.eased) { this.q = Math.min(1, this.q + 0.1); this.qt = -6; this.size(); }
+    if (this.q < 0.75) this.eased = true;
+    this.ease();
+  }
+  /** A slower computer also gets half the grass and no moving shadows. */
+  ease() {
+    const g = this.mode?.W?.T?.grass?.geometry;
+    if (g && this.eased) g.instanceCount = Math.round((g.userData.n ??= g.instanceCount) * 0.45);
+    if (this.eased && this.r.shadowMap.enabled) { this.r.shadowMap.enabled = false; this.scene?.traverse((m) => { if (m.material) for (const q of [m.material].flat()) q.needsUpdate = true; }); }
   }
   tick(dt) {
     const m = this.mode;
@@ -131,7 +141,7 @@ class Game {
   }
   /** An osprey circles behind the title. */
   backdrop() {
-    const scene = (this.scene = new THREE.Scene()), W = new Place(scene, 'newengland', { tod: 0.72, density: 1.4 }), A = new Avatar(scene, LOOKS.osprey.adult, { shadow: true });
+    const scene = (this.scene = new THREE.Scene()), W = new Place(scene, 'newengland', { tod: 0.69, density: 1.4 }), A = new Avatar(scene, LOOKS.osprey.adult, { shadow: true });
     const cam = new THREE.PerspectiveCamera(46, this.aspect, 0.1, 9000), s = { x: 0, y: 12, z: 0, yaw: 0, pitch: 0, roll: -0.35, speed: 9, mode: 'air', effort: 0.05, fold: 0, hovering: 0 };
     let t = 2.2;
     this.mode = {
@@ -144,7 +154,7 @@ class Game {
         const a = s.yaw + 2.5 + Math.sin(t * 1.4) * 0.5;
         cam.position.set(s.x + Math.cos(a) * 3.7, s.y + 0.7, s.z - Math.sin(a) * 3.7);
         cam.position.y = Math.max(cam.position.y, W.ground(cam.position.x, cam.position.z) + 1);
-        cam.lookAt(s.x + Math.cos(a + 1.57) * 0.9, s.y - 0.35, s.z - Math.sin(a + 1.57) * 0.9);
+        cam.lookAt(s.x + Math.cos(a + 1.57) * 0.95, s.y - 0.4, s.z - Math.sin(a + 1.57) * 0.95);
       },
       dispose() { A.dispose(); W.dispose(); },
     };
@@ -171,7 +181,7 @@ class Game {
     for (const id of ORDER) {
       const b = BIRDS[id], S = STORIES[id], x = el(`<button class="b" data-id="${id}" style="--c:${S.ring}"><canvas width="380" height="250"></canvas>${esc(b.name)}<em>${esc(b.population.split(',').slice(-2).join(',').trim())} to ${esc(b.route[S.stops.length - 1 - (b.loop ? (id === 'common-cuckoo' ? 2 : 1) : 0)].name.split(',').slice(-1)[0].trim())}</em>${this.save.done.includes(id) ? '<u>Came home</u>' : ''}</button>`);
       const g = x.querySelector('canvas').getContext('2d'), L = LOOKS[S.look].adult, w = L.wing.span * 1.75;
-      drawBird(g, L, { open: 1, ...flapPose(0.12, 0.8) }, 190, 146, Math.min(300 / w, 200 / (L.body[0] + L.neck[0] + 30)), 1);
+      drawBird(g, L, { open: 1, ...flapPose(0.12, 0.8) }, 190, 160, Math.min(390 / w, 265 / (L.body[0] + L.neck[0] + 30)), 1);
       x.onclick = () => { this.snd.start(); this.snd.call(S.call, 0.3); pick(id); };
       grid.append(x);
     }

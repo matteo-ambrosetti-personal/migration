@@ -68,7 +68,7 @@ function mat(kind) {
 }
 
 // ---------------------------------------------------------------- shapes
-function tint(geo, a, b, y0, y1) {
+function tint(geo, a, b, y0 = 0, y1 = 0.1) {
   const p = geo.attributes.position, c = new Float32Array(p.count * 3), A = lin(a), B = lin(b ?? a);
   for (let i = 0; i < p.count; i++) {
     const t = b ? Math.min(1, Math.max(0, (p.getY(i) - y0) / (y1 - y0))) : 0;
@@ -345,7 +345,7 @@ const T = {
     roof.rotateY(Math.PI / 4);
     roof.scale(1.5, 1, 1.12);
     roof.translate(0, 5.25, 0);
-    wood.push(clean(tint(roof.toNonIndexed(), '#93482f', '#b5644a', 4, 6.4)));
+    wood.push(clean(tint(roof.index ? roof.toNonIndexed() : roof, '#93482f', '#b5644a', 4, 6.4)));
     wood.push(box(0.7, 2, 0.7, 2, 6, 0.4, '#9a7a66', '#a88874'));
     for (const x of [-2.2, 0, 2.2]) for (const z of [2.52, -2.52]) {
       wood.push(box(0.9, 1.2, 0.06, x, 2.4, z, '#3f4b54'), box(1.1, 0.1, 0.12, x, 1.75, z, '#f1ece0'));

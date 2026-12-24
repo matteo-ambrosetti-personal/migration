@@ -160,6 +160,12 @@ export class Sky {
     this.hemi.color.copy(lin(mix(L.mid, '#ffffff', 0.35 * (1 - L.night))));
     this.hemi.groundColor.copy(lin(mix(B.ground[0], L.mid, 0.25)));
     this.hemi.intensity = L.fill * (B.shape === 'sea' ? 1.15 : 1);
+    // Moonlight: blue and dim, but bright enough to hunt by
+    this.hemi.color.lerp(lin('#8fa8de'), L.night * 0.85);
+    this.hemi.groundColor.lerp(lin('#4c5a80'), L.night * 0.5);
+    this.hemi.intensity = lerp(this.hemi.intensity, 1.5, L.night);
+    this.sun.color.lerp(lin('#b9ccff'), L.night * 0.8);
+    this.sun.intensity = lerp(this.sun.intensity, 1.5, L.night);
     this.scene.fog.color.copy(lin(mix(L.low, L.mid, 0.35)));
     const haze = (B.mist ? 0.55 : 1) * (1 - (o.haze || 0) * 0.86);
     this.scene.fog.near = 40 * haze;
@@ -257,7 +263,7 @@ function makeGrass(T) {
   if (!dens || T.B.shape === 'sea') return null;
   const base = blades(rng(3), 9, 0.42, 1, 0.03, ['#ffffff', '#e8e8e8', '#cfcfcf'], 0.35, 2), g = new THREE.InstancedBufferGeometry();
   for (const k of ['position', 'normal', 'color']) g.setAttribute(k, base.attributes[k]);
-  const n = Math.round(15000 * Math.max(dens, 0.2)), off = new Float32Array(n * 4), r = rng(12);
+  const n = Math.round(9500 * Math.max(dens, 0.2)), off = new Float32Array(n * 4), r = rng(12);
   for (let i = 0; i < n * 4; i++) off[i] = r();
   g.setAttribute('off', new THREE.InstancedBufferAttribute(off, 4));
   g.instanceCount = n;

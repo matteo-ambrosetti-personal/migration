@@ -21,7 +21,7 @@ export class UI {
     for (const id of ['task', 'way', 'body', 'keys', 'mark', 'arrow', 'alarm', 'echo', 'probe', 'do', 'strip', 'say', 'red']) this.q[id] = this.hud.querySelector('#' + id);
     this.last = {};
   }
-  show(k, on) { this.q[k].classList.toggle('hide', !on); }
+  show(k, on) { this.q[k].classList.toggle('hide', !on); if (k === 'strip') this.q.say.style.bottom = on ? '195px' : ''; }
   play(on) { this.q.say.classList.remove('on'); this.hud.classList.toggle('hide', !on); $('#pause').classList.toggle('hide', !on); $('#touch').classList.toggle('hide', !on || !document.body.classList.contains('touch')); }
   task(m, n, of, bar) {
     const key = m ? `${m.t}|${n}|${of}|${bar === undefined ? '' : Math.round(bar * 100)}` : '';
@@ -38,7 +38,7 @@ export class UI {
   /** Turns the key names inside a sentence into keycaps. */
   keysIn(s) {
     const T = document.body.classList.contains('touch'), names = { Q: 'Call', E: 'Act', F: 'Power', Space: 'Up', Shift: 'Down' };
-    return esc(s).replace(/\b(Space|Shift|W|A|S|D|E|Q|F)\b(?!')/g, (k, _, i, all) => (k === 'A' && !/ or D/.test(all.slice(i, i + 6)) ? k : T && names[k] ? `<b>${names[k]}</b>` : `<kbd>${k}</kbd>`));
+    return esc(s).replace(/\b(Space|Shift|W|A|S|D|E|Q|F)\b(?!')/g, (k, _, i, all) => (k === 'A' && !/^( or D|, S)/.test(all.slice(i + 1, i + 6)) ? k : T && names[k] ? `<b>${names[k]}</b>` : `<kbd>${k}</kbd>`));
   }
   body(P) {
     const h = this.q.body, L = this.last;
@@ -102,8 +102,8 @@ export class UI {
 
   /** Shows a page and resolves with the value of the button pressed. */
   page(html, id = '') {
-    document.exitPointerLock?.();
     this.open = true;
+    document.exitPointerLock?.();
     const p = el(`<div class="page" ${id ? `id="${id}"` : ''} role="dialog"><div class="card">${html}</div></div>`);
     this.root.append(p);
     this.pageEl = p;
